@@ -1,6 +1,6 @@
 NET-STOP: Multi-Scale 3D Mechanistic Nanomaterial Simulation
 
-Scientific Exhibition
+
 Live Interactive Simulation: https://net-stop-simulation.vercel.app
 An interactive, multi-scale 3D biomedical simulation illustrating the targeted vascular delivery, staged compartment release, and molecular mechanisms of NET-STOP—a 100 nm collagen-IV-targeted polymer-lipid hybrid nanomaterial engineered to mitigate neutrophil extracellular traps (NETs) and arterial plaque erosion inflammation.
 
