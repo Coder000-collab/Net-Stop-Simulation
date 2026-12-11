@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NET STOP — 100 nm Collagen-IV-Targeted Hybrid Nanomaterial Simulation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@500;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="webgl-container"></div>
+
+  <!-- Subtle Sci-Fi Vignette & Scanline Overlay -->
+  <div class="hud-vignette"></div>
+  <div class="hud-grid-corners">
+    <span class="corner tl"></span>
+    <span class="corner tr"></span>
+    <span class="corner bl"></span>
+    <span class="corner br"></span>
+  </div>
+
+  <!-- Top Telemetry Header -->
+  <header class="hud-header">
+    <div class="brand-cluster">
+      <div class="brand-badge">
+        <span class="pulse-dot"></span>
+        <span>100 nm BIO-SIM</span>
+      </div>
+      <div class="brand-titles">
+        <h1>NET <span class="accent">STOP</span></h1>
+        <p class="subtitle">Collagen-IV-Targeted Polymer–Lipid Hybrid Nanomaterial</p>
+      </div>
+    </div>
+
+    <div class="scene-stepper" id="scene-stepper" aria-label="Simulation Scenes"></div>
+
+    <div class="header-actions">
+      <button id="btn-orbit" class="hud-btn active" title="Re-center / Toggle Cinematic Auto-Camera (R)">
+        <span class="icon">◎</span>
+        <span id="btn-orbit-label">Auto-Cam</span>
+      </button>
+      <button id="btn-labels" class="hud-btn active" title="Toggle 3D Component Callouts">
+        <span class="icon">◈</span>
+        <span>Callouts</span>
+      </button>
+      <button id="btn-cutaway" class="hud-btn" title="Toggle Nanomaterial Cutaway (C)">
+        <span class="icon">◐</span>
+        <span>Cutaway</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 3D Projected Component Callouts Layer (Scene 02 & Cutaway) -->
+  <div id="callout-layer" class="callout-layer"></div>
+
+  <!-- Scene 06 Flashy Sequential Release Banner -->
+  <div id="seq-banner" class="seq-banner hidden">
+    <div class="seq-step" id="seq-step-1">
+      <span class="seq-dot gsk"></span>
+      <div>
+        <div class="seq-title">1. BILAYER EXIT — GSK484</div>
+        <div class="seq-sub">Leaves hydrophobic tails first</div>
+      </div>
+    </div>
+    <div class="seq-arrow">→</div>
+    <div class="seq-step" id="seq-step-2">
+      <span class="seq-dot nah"></span>
+      <div>
+        <div class="seq-title">2. AQUEOUS DIFFUSION — NAH</div>
+        <div class="seq-sub">Exits via permeabilized lipid shell</div>
+      </div>
+    </div>
+    <div class="seq-arrow">→</div>
+    <div class="seq-step" id="seq-step-3">
+      <span class="seq-dot ac2"></span>
+      <div>
+        <div class="seq-title">3. PLGA DEPOT — Ac2-26</div>
+        <div class="seq-sub">Protected core • Delayed Wave 2</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Left Narrative & Plain-English Mechanism Panel -->
+  <aside class="hud-panel narrative-panel" id="narrative-panel">
+    <div class="panel-eyebrow">
+      <span class="scene-tag" id="scene-tag">SCENE 01 / 09</span>
+      <span class="scale-tag" id="scale-tag">SCALE: MACRO → 100 nm</span>
+    </div>
+    <h2 class="scene-title" id="scene-title">01 — SYSTEMIC ADMINISTRATION</h2>
+    <p class="scene-headline" id="scene-headline">100 nm Nanomaterial Enters Circulation</p>
+    <p class="scene-body" id="scene-body"></p>
+
+    <div class="mechanism-pills" id="mechanism-pills"></div>
+
+    <div class="plain-english-box">
+      <div class="box-label">WHAT THIS MEANS</div>
+      <p id="plain-english-text"></p>
+    </div>
+  </aside>
+
+  <!-- Right Live Bio-Telemetry & Sequential Release Panel -->
+  <aside class="hud-panel telemetry-panel" id="telemetry-panel">
+    <div class="panel-header-row">
+      <span class="panel-title">BIO-KINETIC TELEMETRY</span>
+      <span class="status-chip" id="status-chip">CIRCULATING</span>
+    </div>
+
+    <div class="gauge-list">
+      <div class="gauge-item">
+        <div class="gauge-meta">
+          <span>PAD4 / NETosis Activity</span>
+          <span class="gauge-val" id="val-netosis">92%</span>
+        </div>
+        <div class="gauge-bar"><div class="gauge-fill danger" id="bar-netosis"></div></div>
+      </div>
+
+      <div class="gauge-item">
+        <div class="gauge-meta">
+          <span>Toxic Free Histones</span>
+          <span class="gauge-val" id="val-histones">88%</span>
+        </div>
+        <div class="gauge-bar"><div class="gauge-fill warn" id="bar-histones"></div></div>
+      </div>
+
+      <div class="gauge-item">
+        <div class="gauge-meta">
+          <span>Pro-Resolving Efferocytosis</span>
+          <span class="gauge-val" id="val-efferocytosis">10%</span>
+        </div>
+        <div class="gauge-bar"><div class="gauge-fill resolve" id="bar-efferocytosis"></div></div>
+      </div>
+
+      <div class="gauge-item">
+        <div class="gauge-meta">
+          <span>Endothelial Integrity</span>
+          <span class="gauge-val" id="val-endothelium">34%</span>
+        </div>
+        <div class="gauge-bar"><div class="gauge-fill safe" id="bar-endothelium"></div></div>
+      </div>
+    </div>
+
+    <div class="release-divider"></div>
+
+    <div class="panel-header-row">
+      <span class="panel-title">SEQUENTIAL RELEASE PROFILE</span>
+      <span class="mini-note">100 nm Hybrid</span>
+    </div>
+
+    <!-- Live Animated Release Kinetics Curve -->
+    <div class="release-chart-box">
+      <svg id="release-svg" viewBox="0 0 260 76" preserveAspectRatio="none" aria-label="Sequential Drug Release Kinetics">
+        <defs>
+          <linearGradient id="gskGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#a855f7" />
+            <stop offset="100%" stop-color="#c084fc" />
+          </linearGradient>
+          <linearGradient id="nahGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#3b82f6" />
+            <stop offset="100%" stop-color="#60a5fa" />
+          </linearGradient>
+          <linearGradient id="ac2Grad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#f43f8e" />
+            <stop offset="100%" stop-color="#fb7185" />
+          </linearGradient>
+        </defs>
+        <!-- Subtle grid -->
+        <line x1="0" y1="18" x2="260" y2="18" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 3" />
+        <line x1="0" y1="42" x2="260" y2="42" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 3" />
+        <line x1="0" y1="66" x2="260" y2="66" stroke="rgba(148,163,184,0.22)" />
+        <!-- Wave 1 & Wave 2 shading -->
+        <rect x="135" y="4" width="42" height="62" fill="rgba(168,85,247,0.08)" />
+        <rect x="195" y="4" width="52" height="62" fill="rgba(244,63,142,0.08)" />
+        <!-- Cumulative release curves: GSK484 (first), NAH (second), Ac2-26 (delayed sustained) -->
+        <path d="M 4 65 L 132 65 C 146 65, 152 14, 175 10 L 256 8" fill="none" stroke="url(#gskGrad)" stroke-width="2.2" />
+        <path d="M 4 65 L 140 65 C 154 65, 162 20, 185 13 L 256 10" fill="none" stroke="url(#nahGrad)" stroke-width="2.2" />
+        <path d="M 4 65 L 175 65 C 195 64, 212 40, 232 22 L 256 14" fill="none" stroke="url(#ac2Grad)" stroke-width="2.2" stroke-dasharray="4 2" />
+        <!-- Live playhead line & glowing cursor -->
+        <line id="chart-playhead" x1="4" y1="4" x2="4" y2="68" stroke="#38bdf8" stroke-width="1.5" />
+        <circle id="dot-gsk" cx="4" cy="65" r="3.4" fill="#c084fc" stroke="#fff" stroke-width="1" />
+        <circle id="dot-nah" cx="4" cy="65" r="3.4" fill="#60a5fa" stroke="#fff" stroke-width="1" />
+        <circle id="dot-ac2" cx="4" cy="65" r="3.4" fill="#f43f8e" stroke="#fff" stroke-width="1" />
+      </svg>
+      <div class="chart-axis-labels">
+        <span>INJECT</span>
+        <span>DOCK</span>
+        <span>WAVE 1</span>
+        <span>WAVE 2</span>
+      </div>
+    </div>
+
+    <div class="cargo-legend">
+      <div class="cargo-row" data-cargo="gsk">
+        <span class="swatch gsk"></span>
+        <div class="cargo-info">
+          <div class="cargo-name">GSK484 <small>(Bilayer • 1st)</small></div>
+          <div class="cargo-sub">PREVENT — PAD4 Inhibition</div>
+        </div>
+        <span class="cargo-pct" id="pct-gsk">0%</span>
+      </div>
+
+      <div class="cargo-row" data-cargo="nah">
+        <span class="swatch nah"></span>
+        <div class="cargo-info">
+          <div class="cargo-name">NAH <small>(Aqueous • 2nd)</small></div>
+          <div class="cargo-sub">NEUTRALISE — Histone Capture</div>
+        </div>
+        <span class="cargo-pct" id="pct-nah">0%</span>
+      </div>
+
+      <div class="cargo-row" data-cargo="ac2">
+        <span class="swatch ac2"></span>
+        <div class="cargo-info">
+          <div class="cargo-name">Ac2-26 <small>(PLGA Depot • Delayed)</small></div>
+          <div class="cargo-sub">RESOLVE — FPR2/ALX &amp; Efferocytosis</div>
+        </div>
+        <span class="cargo-pct" id="pct-ac2">0%</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Scene 08 Dual-Mechanism Split Overlay Labels -->
+  <div id="split-overlay" class="split-overlay hidden">
+    <div class="split-card left">
+      <span class="split-badge blue">MECHANISM A // NEUTRALISE</span>
+      <h3>NAH Electrostatic Capture</h3>
+      <p>Negatively charged sulfate groups (SO₃⁻) on N-acetylated heparin bind positively charged (+) extracellular histones, neutralizing endothelial cytotoxicity.</p>
+    </div>
+    <div class="split-card right">
+      <span class="split-badge magenta">MECHANISM B // RESOLVE (PLGA WAVE 2)</span>
+      <h3>Ac2-26 → FPR2/ALX Signalling</h3>
+      <p>Delayed sustained release from the degrading PLGA depot activates FPR2/ALX receptors, calming neutrophils and driving macrophage efferocytosis.</p>
+    </div>
+  </div>
+
+  <!-- Scene 09 Finale Logo Overlay -->
+  <div id="finale-overlay" class="finale-overlay hidden">
+    <div class="finale-card">
+      <div class="finale-kicker">100 nm COLLAGEN-IV-TARGETED HYBRID NANOMATERIAL</div>
+      <div class="finale-logo">
+        <span class="logo-net">NET</span>
+        <span class="logo-ver">STOP</span>
+      </div>
+      <div class="finale-pillars">
+        <span class="pillar p1">PREVENT <em>GSK484</em></span>
+        <span class="pillar p2">NEUTRALISE <em>NAH</em></span>
+        <span class="pillar p3">RESOLVE <em>Ac2-26</em></span>
+      </div>
+      <p class="finale-summary">
+        Reduced PAD4-Dependent NETosis • Neutralised Extracellular Histones • Improved Inflammation Resolution • Preserved Endothelial Integrity • Less Thrombogenic Plaque Erosion Microenvironment
+      </p>
+      <button id="btn-replay" class="replay-btn">↻ REPLAY FULL SEQUENCE</button>
+    </div>
+  </div>
+
+  <!-- Interactive Camera Controls Hint -->
+  <div class="cam-hint-pill" id="cam-hint-pill">
+    <span>Drag: Rotate</span>
+    <span>•</span>
+    <span>Scroll / Pinch: Zoom</span>
+    <span>•</span>
+    <span>Right-Drag: Pan</span>
+    <span>•</span>
+    <span>Double-Click / R: Re-center</span>
+  </div>
+
+  <!-- Bottom Playback & Continuous Timeline Dock -->
+  <footer class="hud-dock">
+    <div class="dock-controls">
+      <button id="btn-prev" class="ctrl-btn" title="Previous Scene (←)">◀◀</button>
+      <button id="btn-play" class="ctrl-btn primary" title="Play / Pause (Space)">❚❚ PAUSE</button>
+      <button id="btn-next" class="ctrl-btn" title="Next Scene (→)">▶▶</button>
+    </div>
+
+    <div class="timeline-wrap">
+      <div class="timeline-labels" id="timeline-labels"></div>
+      <input type="range" id="timeline-scrubber" min="0" max="900" value="0" step="1" aria-label="Continuous Simulation Timeline" />
+      <div class="timeline-track-fill" id="timeline-track-fill"></div>
+    </div>
+
+    <div class="speed-controls">
+      <span class="speed-label">SPEED</span>
+      <button class="speed-btn" data-speed="0.6">0.6×</button>
+      <button class="speed-btn active" data-speed="1">1×</button>
+      <button class="speed-btn" data-speed="1.8">1.8×</button>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
