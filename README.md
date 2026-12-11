@@ -23,6 +23,7 @@ Multi-Scale Simulation Pipeline (9 Interactive Scenes)
 Key Interactive Features
 
 • Real-time 3D camera controls (rotate, zoom, pan, auto-cam, and X-ray cutaway toggles).
+
 • Live Bio-Kinetic Telemetry tracking PAD4/NETosis activity, toxic free histones, pro-resolving efferocytosis, and endothelial integrity alongside sequential release curves.
 
 Tech Stack
